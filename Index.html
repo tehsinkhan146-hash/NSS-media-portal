@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NSS Media Portal</title>
+
+<meta name="description" content="NSS Media Portal - College NSS Events, Photos, Videos and Activities">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* HEADER */
+
+header{
+    background:#ffffff;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+}
+
+.navbar{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:800;
+    font-size:20px;
+}
+
+.logo-circle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff6b35,#e63946);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav-links a{
+    font-weight:600;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    color:#e63946;
+}
+
+.login-btn{
+    background:#e63946;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    font-size:28px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:600px;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(120deg,rgba(10,20,40,.94),rgba(10,20,40,.72)),
+    linear-gradient(135deg,#e63946,#457b9d);
+    color:white;
+}
+
+.hero-content{
+    max-width:760px;
+    padding:80px 0;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:30px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.3);
+    margin-bottom:20px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,75px);
+    line-height:1.05;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ffb703;
+}
+
+.hero p{
+    font-size:18px;
+    max-width:650px;
+    color:#edf2f4;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.primary-btn,
+.secondary-btn{
+    padding:13px 22px;
+    border-radius:10px;
+    font-weight:800;
+}
+
+.primary-btn{
+    background:#ffb703;
+    color:#172033;
+}
+
+.secondary-btn{
+    background:rgba(255,255,255,.12);
+    color:white;
+    border:1px solid rgba(255,255,255,.3);
+}
+
+/* STATS */
+
+.stats{
+    margin-top:-45px;
+    position:relative;
+    z-index:5;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+.stat strong{
+    display:block;
+    font-size:30px;
+    color:#e63946;
+}
+
+.stat span{
+    color:#697386;
+    font-size:14px;
+}
+
+/* GENERAL SECTION */
+
+section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title small{
+    color:#e63946;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.section-title h2{
+    font-size:38px;
+    margin-top:7px;
+}
+
+.section-title p{
+    max-width:650px;
+    margin:10px auto;
+    color:#697386;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+.about-card h3{
+    margin-bottom:15px;
+    font-size:25px;
+}
+
+.about-card p{
+    color:#697386;
+}
+
+.points{
+    margin-top:20px;
+    display:grid;
+    gap:12px;
+}
+
+.point{
+    padding:13px;
+    background:#f5f7fb;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* EVENTS */
+
+.events-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.event-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 30px rgba(0,0,0,.07);
+    transition:.25s;
+}
+
+.event-card:hover{
+    transform:translateY(-5px);
+}
+
+.event-image{
+    height:190px;
+    background:linear-gradient(135deg,#e63946,#457b9d);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:50px;
+}
+
+.event-content{
+    padding:22px;
+}
+
+.event-content h3{
+    margin-bottom:8px;
+}
+
+.event-content p{
+    color:#697386;
+    font-size:14px;
+}
+
+.event-date{
+    display:inline-block;
+    margin-top:12px;
+    color:#e63946;
+    font-weight:700;
+    font-size:13px;
+}
+
+/* GALLERY */
+
+.gallery-tools{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.filter-btn{
+    background:white;
+    border:1px solid #ddd;
+    padding:9px 16px;
+    border-radius:30px;
+    font-weight:700;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    background:#e63946;
+    color:white;
+    border-color:#e63946;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.gallery-item{
+    height:220px;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(135deg,#457b9d,#1d3557);
+}
+
+.gallery-item:nth-child(2n){
+    background:linear-gradient(135deg,#e63946,#ffb703);
+}
+
+.gallery-item:nth-child(3n){
+    background:linear-gradient(135deg,#2a9d8f,#264653);
+}
+
+.gallery-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:42px;
+    background:rgba(0,0,0,.15);
+}
+
+.gallery-label{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:13px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.8));
+    font-weight:700;
+}
+
+/* VIDEOS */
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.video-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 30px rgba(0,0,0,.07);
+}
+
+.video-thumb{
+    height:190px;
+    background:linear-gradient(135deg,#111827,#374151);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+}
+
+.video-info{
+    padding:20px;
+}
+
+.video-info p{
+    color:#697386;
+    font-size:14px;
+}
+
+.video-actions{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.video-actions button{
+    padding:9px 13px;
+    border-radius:8px;
+    font-weight:700;
+}
+
+.watch{
+    background:#e63946;
+    color:white;
+}
+
+.download{
+    background:#eef2f7;
+}
+
+/* TEAM */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.team-card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+.avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    margin:0 auto 15px;
+    background:linear-gradient(135deg,#e63946,#457b9d);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    font-weight:800;
+}
+
+.team-card p{
+    color:#697386;
+    font-size:14px;
+}
+
+/* UPLOAD */
+
+.upload-section{
+    background:#172033;
+    color:white;
+}
+
+.upload-box{
+    max-width:800px;
+    margin:auto;
+    border:2px dashed rgba(255,255,255,.3);
+    border-radius:20px;
+    padding:50px 25px;
+    text-align:center;
+}
+
+.upload-box h2{
+    margin-bottom:10px;
+}
+
+.upload-box p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.upload-btn{
+    background:#ffb703;
+    color:#172033;
+    padding:13px 22px;
+    border-radius:10px;
+    font-weight:800;
+}
+
+/* CONTACT */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.contact-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+.contact-card input,
+.contact-card textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    margin-bottom:12px;
+    outline:none;
+}
+
+.contact-card textarea{
+    min-height:130px;
+    resize:vertical;
+}
+
+.submit-btn{
+    width:100%;
+    background:#e63946;
+    color:white;
+    padding:13px;
+    border-radius:9px;
+    font-weight:800;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0d1424;
+    color:white;
+    padding:40px 0 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:30px;
+}
+
+footer p{
+    color:#9ca3af;
+    margin-top:10px;
+}
+
+.footer-links{
+    display:grid;
+    gap:8px;
+    color:#cbd5e1;
+}
+
+.copyright{
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.1);
+    margin-top:30px;
+    padding-top:20px;
+    color:#9ca3af;
+    font-size:13px;
+}
+
+/* LOGIN MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    z-index:2000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:430px;
+    border-radius:18px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:18px;
+    background:none;
+    font-size:25px;
+}
+
+.modal-box h2{
+    margin-bottom:5px;
+}
+
+.modal-box p{
+    color:#697386;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.modal-box input{
+    width:100%;
+    padding:13px;
+    margin-bottom:12px;
+    border:1px solid #ddd;
+    border-radius:9px;
+}
+
+.modal-login{
+    width:100%;
+    background:#e63946;
+    color:white;
+    padding:13px;
+    border-radius:9px;
+    font-weight:800;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        right:0;
+        background:white;
+        padding:20px;
+        flex-direction:column;
+        box-shadow:0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .events-grid,
+    .video-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .team-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero{
+        min-height:520px;
+    }
+
+    section{
+        padding:60px 0;
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .stats-grid,
+    .events-grid,
+    .video-grid,
+    .gallery-grid,
+    .team-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item{
+        height:240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+<div class="container navbar">
+
+<a href="#" class="logo">
+<div class="logo-circle">NSS</div>
+<span>NSS Media Portal</span>
+</a>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#events">Events</a>
+<a href="#photos">Photos</a>
+<a href="#videos">Videos</a>
+<a href="#team">NSS Team</a>
+<a href="#contact">Contact</a>
+<button class="login-btn" onclick="openLogin()">Login</button>
+</nav>
+
+</div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+
+<div class="badge">NATIONAL SERVICE SCHEME • COLLEGE NSS UNIT</div>
+
+<h1>
+Serve.<br>
+Learn.<br>
+<span>Lead.</span>
+</h1>
+
+<p>
+Welcome to the official NSS Media Portal.
+Explore NSS events, social activities, photographs,
+videos and memorable moments of our volunteers.
+</p>
+
+<div class="hero-buttons">
+<a href="#events" class="primary-btn">Explore Events</a>
+<a href="#videos" class="secondary-btn">Watch Videos</a>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- STATS -->
+
+<div class="stats">
+<div class="container stats-grid">
+
+<div class="stat">
+<strong>0+</strong>
+<span>Events</span>
+</div>
+
+<div class="stat">
+<strong>0+</strong>
+<span>Photos</span>
+</div>
+
+<div class="stat">
+<strong>0+</strong>
+<span>Videos</span>
+</div>
+
+<div class="stat">
+<strong>0+</strong>
+<span>Volunteers</span>
+</div>
+
+</div>
+</div>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<div class="section-title">
+<small>About NSS</small>
+<h2>National Service Scheme</h2>
+<p>
+Building responsible citizens through community service,
+social awareness and meaningful action.
+</p>
+</div>
+
+<div class="about-grid">
+
+<div class="about-card">
+<h3>Our NSS Unit</h3>
+
+<p>
+This portal is created to preserve and share the activities,
+events, achievements and memories of our NSS volunteers.
+</p>
+
+<div class="points">
+<div class="point">🤝 Community Service</div>
+<div class="point">🌱 Environmental Awareness</div>
+<div class="point">🩸 Social & Health Campaigns</div>
+<div class="point">🎓 Student Development</div>
+</div>
+</div>
+
+<div class="about-card">
+<h3>Our Mission</h3>
+
+<p>
+To encourage students to understand the needs of society,
+take responsibility and actively contribute to community
+development.
+</p>
+
+<br>
+
+<p>
+Through this portal, NSS members can easily access event
+photographs, videos and important memories from NSS activities.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- EVENTS -->
+
+<section id="events">
+<div class="container">
+
+<div class="section-title">
+<small>Activities</small>
+<h2>Latest NSS Events</h2>
+<p>Explore our recent NSS programmes and activities.</p>
+</div>
+
+<div class="events-grid">
+
+<div class="event-card">
+<div class="event-image">🌳</div>
+<div class="event-content">
+<h3>Tree Plantation Drive</h3>
+<p>Environmental awareness and plantation activity conducted by NSS volunteers.</p>
+<span class="event-date">EVENT DATE • ADD DATE</span>
+</div>
+</div>
+
+<div class="event-card">
+<div class="event-image">🩸</div>
+<div class="event-content">
+<h3>Blood Donation Camp</h3>
+<p>A social service initiative encouraging students and citizens to donate blood.</p>
+<span class="event-date">EVENT DATE • ADD DATE</span>
+</div>
+</div>
+
+<div class="event-card">
+<div class="event-image">🧹</div>
+<div class="event-content">
+<h3>Cleanliness Drive</h3>
+<p>NSS volunteers participated in a cleanliness and awareness campaign.</p>
+<span class="event-date">EVENT DATE • ADD DATE</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PHOTOS -->
+
+<section id="photos">
+<div class="container">
+
+<div class="section-title">
+<small>Media</small>
+<h2>Photo Gallery</h2>
+<p>Memories from NSS events and activities.</p>
+</div>
+
+<div class="gallery-tools">
+<button class="filter-btn active">All</button>
+<button class="filter-btn">2026</button>
+<button class="filter-btn">2025</button>
+<button class="filter-btn">Events</button>
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<div class="gallery-content">📸</div>
+<div class="gallery-label">NSS Activity</div>
+</div>
+
+<div class="gallery-item">
+<div class="gallery-content">🌱</div>
+<div class="gallery-label">Plantation Drive</div>
+</div>
+
+<div class="gallery-item">
+<div class="gallery-content">🤝</div>
+<div class="gallery-label">Community Service</div>
+</div>
+
+<div class="gallery-item">
+<div class="gallery-content">🎓</div>
+<div class="gallery-label">NSS Volunteers</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- VIDEOS -->
+
+<section id="videos">
+<div class="container">
+
+<div class="section-title">
+<small>Watch</small>
+<h2>Video Gallery</h2>
+<p>Watch NSS events and memorable moments.</p>
+</div>
+
+<div class="video-grid">
+
+<div class="video-card">
+<div class="video-thumb">▶</div>
+
+<div class="video-info">
+<h3>NSS Event Video</h3>
+<p>Add your event video here.</p>
+
+<div class="video-actions">
+<button class="watch">Watch</button>
+<button class="download" onclick="demoDownload()">Download</button>
+</div>
+
+</div>
+</div>
+
+<div class="video-card">
+<div class="video-thumb">▶</div>
+
+<div class="video-info">
+<h3>NSS Awareness Programme</h3>
+<p>Add your awareness programme video here.</p>
+
+<div class="video-actions">
+<button class="watch">Watch</button>
+<button class="download" onclick="demoDownload()">Download</button>
+</div>
+
+</div>
+</div>
+
+<div class="video-card">
+<div class="video-thumb">▶</div>
+
+<div class="video-info">
+<h3>Community Service</h3>
+<p>Add your community service video here.</p>
+
+<div class="video-actions">
+<button class="watch">Watch</button>
+<button class="download" onclick="demoDownload()">Download</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- TEAM -->
+
+<section id="team">
+<div class="container">
+
+<div class="section-title">
+<small>Our Team</small>
+<h2>NSS Team</h2>
+<p>Programme Officers, teachers, partners and NSS team members.</p>
+</div>
+
+<div class="team-grid">
+
+<div class="team-card">
+<div class="avatar">A</div>
+<h3>Programme Officer</h3>
+<p>Add Name Here</p>
+</div>
+
+<div class="team-card">
+<div class="avatar">T</div>
+<h3>NSS Teacher</h3>
+<p>Add Name Here</p>
+</div>
+
+<div class="team-card">
+<div class="avatar">T</div>
+<h3>NSS Teacher</h3>
+<p>Add Name Here</p>
+</div>
+
+<div class="team-card">
+<div class="avatar">P</div>
+<h3>Partner</h3>
+<p>Add Name Here</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- UPLOAD -->
+
+<section class="upload-section">
+<div class="container">
+
+<div class="upload-box">
+
+<h2>Share NSS Media</h2>
+
+<p>
+Students and authorised partners will be able to submit
+photos and videos here after login.
+</p>
+
+<button class="upload-btn" onclick="openLogin()">
+Login to Upload
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<div class="section-title">
+<small>Contact</small>
+<h2>Contact NSS Unit</h2>
+<p>Have a question or want to connect with the NSS team?</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+<h3>NSS Office</h3>
+<br>
+<p>🏫 College Name</p>
+<p>📍 College Address</p>
+<p>📧 NSS Email</p>
+<p>📞 Contact Number</p>
+</div>
+
+<div class="contact-card">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email Address">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button class="submit-btn" onclick="sendMessage()">
+Send Message
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<h2>NSS Media Portal</h2>
+<p>
+Official digital media portal for NSS activities,
+events, photographs and videos.
+</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#photos">Photos</a>
+<a href="#videos">Videos</a>
+</div>
+</div>
+
+<div>
+<h3>Portal</h3>
+<div class="footer-links">
+<a href="#team">NSS Team</a>
+<a href="#contact">Contact</a>
+<a href="#" onclick="openLogin()">Login</a>
+</div>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 NSS Media Portal. All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeLogin()">×</button>
+
+<h2>NSS Portal Login</h2>
+
+<p>
+Student, Partner or Admin login will be connected
+to the secure database in the next step.
+</p>
+
+<input type="text" placeholder="Username / Email">
+
+<input type="password" placeholder="Password">
+
+<button class="modal-login" onclick="loginDemo()">
+Login
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    const nav = document.getElementById("navLinks");
+
+    nav.classList.toggle("open");
+
+}
+
+
+/* LOGIN */
+
+function openLogin(){
+
+    document.getElementById("loginModal").classList.add("show");
+
+}
+
+function closeLogin(){
+
+    document.getElementById("loginModal").classList.remove("show");
+
+}
+
+function loginDemo(){
+
+    alert(
+        "Login system अभी connect नहीं है। अगला step में Admin, Student और Partner login बनाया जाएगा।"
+    );
+
+}
+
+
+/* CONTACT */
+
+function sendMessage(){
+
+    alert(
+        "Contact form अगले step में database/email से connect किया जाएगा।"
+    );
+
+}
+
+
+/* DOWNLOAD DEMO */
+
+function demoDownload(){
+
+    alert(
+        "Real video download system storage/database connect होने के बाद काम करेगा।"
+    );
+
+}
+
+
+/* CLOSE MODAL */
+
+window.addEventListener("click",function(event){
+
+    const modal = document.getElementById("loginModal");
+
+    if(event.target === modal){
+
+        closeLogin();
+
+    }
+
+});
+
+
+/* FILTER BUTTONS */
+
+document.querySelectorAll(".filter-btn").forEach(function(button){
+
+    button.addEventListener("click",function(){
+
+        document.querySelectorAll(".filter-btn").forEach(function(btn){
+
+            btn.classList.remove("active");
+
+        });
+
+        this.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+  </html>
